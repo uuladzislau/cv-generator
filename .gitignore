@@ -1,0 +1,21 @@
+# Rust
+target/
+
+# WASM build output
+crates/wasm/pkg/
+
+# Web
+node_modules/
+web/dist/
+
+# Generated CVs
+*.pdf
+
+# Editors / OS (shared VS Code config is committed)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+.DS_Store

@@ -1,0 +1,6 @@
+# Dev tools for this repo. Run `mise install` once.
+# Not using mise? See README for manual setup.
+[tools]
+# Kept in sync with rust-toolchain.toml (which rustup users rely on).
+rust = { version = "stable", components = "rustfmt,clippy", targets = "wasm32-unknown-unknown" }
+typst = "0.15.1"
