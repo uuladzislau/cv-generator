@@ -9,12 +9,18 @@ use typst::utils::LazyHash;
 use typst::{Library, LibraryExt, World};
 
 /// Virtual path of the user's resume data, passed to the template as an input.
-pub const DATA_PATH: &str = "/resume.yaml";
+pub const DATA_PATH: &str = "/resume.json";
 
 /// Template files, at the same paths as in the repository.
 const TEMPLATE_FILES: &[(&str, &str)] = &[
-    ("/template/main.typ", include_str!("../../../template/main.typ")),
-    ("/template/resume.typ", include_str!("../../../template/resume.typ")),
+    (
+        "/template/main.typ",
+        include_str!("../../../template/main.typ"),
+    ),
+    (
+        "/template/resume.typ",
+        include_str!("../../../template/resume.typ"),
+    ),
 ];
 
 pub struct ResumeWorld {
@@ -83,7 +89,8 @@ impl World for ResumeWorld {
         if id == self.data_id {
             return Ok(self.data.clone());
         }
-        self.source(id).map(|source| Bytes::new(source.text().as_bytes().to_vec()))
+        self.source(id)
+            .map(|source| Bytes::new(source.text().as_bytes().to_vec()))
     }
 
     fn font(&self, index: usize) -> Option<Font> {

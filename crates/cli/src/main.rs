@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand, ValueEnum};
-use cvgen_core::{Options, Paper};
+use cvgen_core::{Options, Paper, Severity};
 
 /// Schema reference for `init`, so editors validate files outside this repo too.
 const SCHEMA_URL: &str =
@@ -60,7 +60,11 @@ impl From<PaperArg> for Paper {
 fn main() -> ExitCode {
     let result = match Cli::parse().command {
         Command::Init { file, force } => init(&file, force),
-        Command::Build { file, output, paper } => build(&file, output, paper.into()),
+        Command::Build {
+            file,
+            output,
+            paper,
+        } => build(&file, output, paper.into()),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,
@@ -73,7 +77,10 @@ fn main() -> ExitCode {
 
 fn init(file: &Path, force: bool) -> Result<(), String> {
     if file.exists() && !force {
-        return Err(format!("{} already exists (use --force to overwrite)", file.display()));
+        return Err(format!(
+            "{} already exists (use --force to overwrite)",
+            file.display()
+        ));
     }
     // The example points at the schema by relative path; point at the published one instead.
     let content = cvgen_core::EXAMPLE_YAML.replacen(
@@ -82,7 +89,11 @@ fn init(file: &Path, force: bool) -> Result<(), String> {
         1,
     );
     fs::write(file, content).map_err(|e| format!("cannot write {}: {e}", file.display()))?;
-    println!("Created {}. Edit it, then run: cvgen build {}", file.display(), file.display());
+    println!(
+        "Created {}. Edit it, then run: cvgen build {}",
+        file.display(),
+        file.display()
+    );
     Ok(())
 }
 
@@ -91,10 +102,18 @@ fn build(file: &Path, output: Option<PathBuf>, paper: Paper) -> Result<(), Strin
         fs::read_to_string(file).map_err(|e| format!("cannot read {}: {e}", file.display()))?;
     let output = output.unwrap_or_else(|| file.with_extension("pdf"));
 
-    let rendered = cvgen_core::render_pdf(&yaml, &Options { paper })
-        .map_err(|e| format!("failed to render {}:\n{e}", file.display()))?;
+    let name = file.display().to_string();
+    let rendered = cvgen_core::render_pdf(&yaml, &Options { paper }).map_err(|e| {
+        let count = e
+            .errors
+            .iter()
+            .filter(|d| d.severity == Severity::Error)
+            .count();
+        let plural = if count == 1 { "" } else { "s" };
+        format!("{count} problem{plural} in {name}:\n{}", e.display(&name))
+    })?;
     for warning in &rendered.warnings {
-        eprintln!("warning: {warning}");
+        eprintln!("warning: {}", warning.display(&name));
     }
 
     fs::write(&output, &rendered.output)
