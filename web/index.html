@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CV Generator</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <button id="open" type="button">Open…</button>
+      <button id="save" type="button">Save</button>
+      <button id="example" type="button">Load example</button>
+      <label>
+        Paper
+        <select id="paper">
+          <option value="a4">A4</option>
+          <option value="letter">US Letter</option>
+        </select>
+      </label>
+      <button id="download" type="button" disabled>Download PDF</button>
+      <span id="status" role="status">Loading…</span>
+    </header>
+
+    <main>
+      <section id="editor-pane" aria-label="Editor">
+        <div id="editor"></div>
+        <ul id="problems" aria-label="Problems"></ul>
+      </section>
+      <section id="preview" aria-label="Preview"></section>
+    </main>
+
+    <input id="file-input" type="file" accept=".yaml,.yml,.json" hidden />
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

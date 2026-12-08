@@ -1,0 +1,23 @@
+{
+  "name": "cvgen-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wasm": "cd .. && wasm-pack build crates/wasm --target web --release",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@codemirror/lang-yaml": "6.1.3",
+    "@codemirror/lint": "6.9.8",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.2",
+    "codemirror": "6.0.2"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

@@ -5,3 +5,4 @@
 rust = { version = "stable", components = "rustfmt,clippy", targets = "wasm32-unknown-unknown" }
 typst = "0.15.1"
 "aqua:wasm-bindgen/wasm-pack" = "0.15.1"
+node = "26"

@@ -14,6 +14,7 @@ Generate a clean, ATS-friendly PDF CV from a plain-text YAML file.
 crates/core/ Rust library: YAML -> PDF/SVG (template + fonts embedded)
 crates/cli/  `cvgen` command-line tool
 crates/wasm/ WebAssembly bindings for the web UI
+web/         web UI (Vite + TypeScript + CodeMirror): editor + live preview
 template/    Typst template (resume.typ), entry point (main.typ) and fonts
 examples/    example resume.yaml (fictional data)
 schema/      JSON Resume schema (editor validation + autocomplete)
@@ -28,6 +29,17 @@ cargo run --release -- build cv.yaml -o out.pdf --paper letter
 ```
 
 The binary ends up in `target/release/cvgen` and needs nothing else to run.
+
+### Web UI
+
+```sh
+cd web
+npm install
+npm run wasm   # build the wasm package (re-run after changing Rust code)
+npm run dev    # http://localhost:5173
+```
+
+Everything runs in the browser: the CV never leaves the user's machine.
 
 ### Working on the template
 
