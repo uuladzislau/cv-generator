@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../schema/resume.schema.json
+# Example resume in JSON Resume format (https://jsonresume.org/schema), written as YAML.
+# All people, companies and numbers below are fictional.
+
+basics:
+  name: Alex Example
+  phone: +31-600-000-000
+  email: alex@example.com
+  profiles:
+    - network: LinkedIn
+      url: https://www.linkedin.com/in/alex-example
+    - network: GitHub
+      url: https://github.com/alex-example
+  summary: >-
+    Backend engineer with 8+ years of experience building reliable, high-throughput
+    systems in Java and Kotlin. Comfortable across the stack, from database design
+    to CI/CD pipelines, and enjoys mentoring engineers and improving how teams ship.
+
+skills:
+  - name: Programming Languages
+    keywords: [Java, Kotlin, TypeScript, Python, SQL]
+  - name: Frameworks and Libraries
+    keywords: [Spring Boot, Hibernate, JUnit, Testcontainers, React]
+  - name: Databases
+    keywords: [PostgreSQL, MongoDB, Redis]
+  - name: CI/CD and Cloud
+    keywords: [AWS, GitHub Actions, Docker, Kubernetes]
+
+work:
+  - name: Northwind Bank
+    location: Amsterdam, Netherlands
+    position: Lead Backend Engineer
+    startDate: 2022-03
+    highlights:
+      - Led the design of a new payments-screening service handling 1M+ checks per month.
+      - Cut infrastructure costs by 35% by migrating batch workloads to managed cloud services.
+      - Mentored four engineers and introduced a lightweight design-review process.
+  - name: Acme Software
+    location: Berlin, Germany
+    position: Senior Software Engineer
+    startDate: 2019-01
+    endDate: 2022-02
+    highlights:
+      - Rebuilt the end-to-end test suite, reducing execution time from 6 hours to 40 minutes.
+      - Started an internship program that trained and hired 12 junior developers.
+  - name: Initech
+    location: Rotterdam, Netherlands
+    position: Java Developer
+    startDate: 2016-06
+    endDate: 2018-12
+    highlights:
+      - Built integrations between the core order system and partner ERPs.
+
+projects:
+  - name: tiny-queue
+    description: Open-source library
+    keywords: [Kotlin, Coroutines]
+    startDate: 2021
+    highlights:
+      - A minimal persistent job queue for Kotlin services; 900+ GitHub stars.
+
+education:
+  - institution: Example University of Technology
+    location: Delft, Netherlands
+    studyType: MSc
+    area: Computer Science
+    startDate: 2014-09
+    endDate: 2016-06
+
+certificates:
+  - name: AWS Certified Solutions Architect – Associate
+    issuer: Amazon Web Services
+    date: 2023-05
+
+languages:
+  - language: English
+    fluency: Professional
+  - language: Dutch
+    fluency: Intermediate

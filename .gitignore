@@ -19,3 +19,7 @@ web/dist/
 !.vscode/launch.json
 .idea/
 .DS_Store
+
+# Personal resume data (keep real CVs out of the public repo)
+/resume.yaml
+/*.tex

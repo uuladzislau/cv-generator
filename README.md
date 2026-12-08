@@ -11,8 +11,25 @@ Generate a clean, ATS-friendly PDF CV from a plain-text YAML file.
 ## Layout
 
 ```
+template/    Typst template (resume.typ) and entry point (main.typ)
+examples/    example resume.yaml (fictional data)
 schema/      JSON Resume schema (editor validation + autocomplete)
 ```
+
+## Usage
+
+Write your CV as `resume.yaml` in the repo root (gitignored), then:
+
+```sh
+# one-off build
+typst compile --root . --input data=/resume.yaml template/main.typ resume.pdf
+
+# rebuild on every save
+typst watch --root . --input data=/resume.yaml template/main.typ resume.pdf
+```
+
+- Omit `--input data=...` to render `examples/resume.yaml`.
+- Add `--input paper=us-letter` for US Letter (default: A4).
 
 ## Development
 
