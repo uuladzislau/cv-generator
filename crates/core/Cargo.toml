@@ -1,0 +1,13 @@
+[package]
+name = "cvgen-core"
+description = "Render JSON Resume data (YAML) to PDF/SVG with an embedded Typst template"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+typst.workspace = true
+typst-pdf.workspace = true
+typst-svg.workspace = true
+typst-layout.workspace = true
+typst-assets.workspace = true

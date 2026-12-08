@@ -1,0 +1,10 @@
+[package]
+name = "cvgen"
+description = "Generate a clean, ATS-friendly PDF CV from a YAML file"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cvgen-core.workspace = true
+clap.workspace = true

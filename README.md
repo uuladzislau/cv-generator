@@ -11,6 +11,8 @@ Generate a clean, ATS-friendly PDF CV from a plain-text YAML file.
 ## Layout
 
 ```
+crates/core/ Rust library: YAML -> PDF/SVG (template + fonts embedded)
+crates/cli/  `cvgen` command-line tool
 template/    Typst template (resume.typ) and entry point (main.typ)
 examples/    example resume.yaml (fictional data)
 schema/      JSON Resume schema (editor validation + autocomplete)
@@ -18,7 +20,18 @@ schema/      JSON Resume schema (editor validation + autocomplete)
 
 ## Usage
 
-Write your CV as `resume.yaml` in the repo root (gitignored), then:
+```sh
+cargo run --release -- init              # creates resume.yaml from the example
+cargo run --release -- build             # resume.yaml -> resume.pdf
+cargo run --release -- build cv.yaml -o out.pdf --paper letter
+```
+
+The binary ends up in `target/release/cvgen` and needs nothing else to run.
+
+### Working on the template
+
+Write your CV as `resume.yaml` in the repo root (gitignored), then use Typst directly
+for instant rebuilds while editing `template/`:
 
 ```sh
 # one-off build
@@ -48,3 +61,17 @@ mise install
 
 Open the folder and install the recommended extensions when prompted.
 Files named `resume.yaml` or `*.resume.yaml` are validated against the schema as you type.
+
+## License
+
+[MIT](LICENSE).
+
+Third-party components keep their own licenses:
+
+- Layout inspired by [Sourabh Bajaj's resume template](https://github.com/sb2nov/resume) (MIT),
+  also known through its fork, Jake's Resume.
+- [Typst](https://github.com/typst/typst) (Apache-2.0) does the typesetting.
+- Embedded New Computer Modern fonts are under the GUST Font License
+  (see the [typst-assets NOTICE](https://github.com/typst/typst-assets/blob/main/NOTICE)).
+  PDFs you generate are yours, with no restrictions.
+- `schema/resume.schema.json` is from [JSON Resume](https://github.com/jsonresume/resume-schema) (MIT).
