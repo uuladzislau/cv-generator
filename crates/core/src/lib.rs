@@ -85,7 +85,7 @@ pub struct Diagnostic {
 impl Diagnostic {
     /// Format for humans, naming the input file (e.g. `resume.yaml`).
     pub fn display(&self, input_name: &str) -> String {
-        let mut out = match &self.location {
+        let prefix = match &self.location {
             Location::None => String::new(),
             Location::Input {
                 line: Some(line), ..
@@ -93,6 +93,13 @@ impl Diagnostic {
             Location::Input { line: None, .. } => format!("{input_name}: "),
             Location::Template { file, line } => format!("{file}:{line}: "),
         };
+        prefix + &self.summary()
+    }
+
+    /// The problem without the file/line prefix: data path, message and hints
+    /// (e.g. `work[0].startDate: "2020-13" is not a valid date ...`).
+    pub fn summary(&self) -> String {
+        let mut out = String::new();
         if let Location::Input {
             path: Some(path), ..
         } = &self.location
@@ -200,6 +207,9 @@ fn compile(
 
     let world = ResumeWorld::new(&json, inputs);
     let result = typst::compile::<PagedDocument>(&world);
+    // Drop cached results not used in the last few compilations, so memory
+    // stays bounded in long-running hosts (web preview, watch mode).
+    typst::comemo::evict(10);
     diagnostics.extend(convert(&world, &result.warnings));
     let warnings = diagnostics;
     match result.output {

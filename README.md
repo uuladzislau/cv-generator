@@ -13,7 +13,8 @@ Generate a clean, ATS-friendly PDF CV from a plain-text YAML file.
 ```
 crates/core/ Rust library: YAML -> PDF/SVG (template + fonts embedded)
 crates/cli/  `cvgen` command-line tool
-template/    Typst template (resume.typ) and entry point (main.typ)
+crates/wasm/ WebAssembly bindings for the web UI
+template/    Typst template (resume.typ), entry point (main.typ) and fonts
 examples/    example resume.yaml (fictional data)
 schema/      JSON Resume schema (editor validation + autocomplete)
 ```
@@ -35,10 +36,10 @@ for instant rebuilds while editing `template/`:
 
 ```sh
 # one-off build
-typst compile --root . --input data=/resume.yaml template/main.typ resume.pdf
+typst compile --root . --font-path template/fonts --ignore-system-fonts --input data=/resume.yaml template/main.typ resume.pdf
 
 # rebuild on every save
-typst watch --root . --input data=/resume.yaml template/main.typ resume.pdf
+typst watch --root . --font-path template/fonts --ignore-system-fonts --input data=/resume.yaml template/main.typ resume.pdf
 ```
 
 - Omit `--input data=...` to render `examples/resume.yaml`.
@@ -71,7 +72,8 @@ Third-party components keep their own licenses:
 - Layout inspired by [Sourabh Bajaj's resume template](https://github.com/sb2nov/resume) (MIT),
   also known through its fork, Jake's Resume.
 - [Typst](https://github.com/typst/typst) (Apache-2.0) does the typesetting.
-- Embedded New Computer Modern fonts are under the GUST Font License
-  (see the [typst-assets NOTICE](https://github.com/typst/typst-assets/blob/main/NOTICE)).
-  PDFs you generate are yours, with no restrictions.
+- Embedded New Computer Modern fonts (`template/fonts/`) are under the GUST Font License and
+  GPL-3.0-or-later with font and distribution exceptions; see
+  [template/fonts/LICENSE.md](template/fonts/LICENSE.md). They don't affect this project's MIT
+  license, and PDFs you generate are yours, with no restrictions.
 - `schema/resume.schema.json` is from [JSON Resume](https://github.com/jsonresume/resume-schema) (MIT).

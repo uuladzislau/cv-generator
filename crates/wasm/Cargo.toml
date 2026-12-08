@@ -1,0 +1,30 @@
+[package]
+name = "cvgen-wasm"
+description = "WebAssembly bindings for cvgen-core (used by the web UI)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cvgen-core.workspace = true
+wasm-bindgen.workspace = true
+js-sys.workspace = true
+serde.workspace = true
+serde-wasm-bindgen.workspace = true
+
+# Rust's wasm32 target enables these WebAssembly features by default (all are
+# supported by current browsers); wasm-opt must be told so it accepts them.
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = [
+  "-Oz",
+  "--enable-bulk-memory",
+  "--enable-nontrapping-float-to-int",
+  "--enable-sign-ext",
+  "--enable-mutable-globals",
+  "--enable-reference-types",
+  "--enable-multivalue",
+]

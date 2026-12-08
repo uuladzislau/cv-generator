@@ -1,6 +1,8 @@
 //! A minimal, fully in-memory Typst `World`: the embedded template, the
 //! embedded fonts, and the user's YAML. Nothing is read from disk.
 
+use std::sync::LazyLock;
+
 use typst::diag::{FileError, FileResult};
 use typst::foundations::{Bytes, Datetime, Dict, Duration};
 use typst::syntax::{FileId, RootedPath, Source, VirtualPath, VirtualRoot};
@@ -23,10 +25,33 @@ const TEMPLATE_FILES: &[(&str, &str)] = &[
     ),
 ];
 
+/// Embedded fonts, loaded once per process and shared by all renders. Keeping
+/// them identical across renders also lets Typst reuse cached layout work,
+/// which makes repeated renders (live preview) much faster.
+struct Fonts {
+    fonts: Vec<Font>,
+    book: LazyHash<FontBook>,
+}
+
+/// The fonts the template uses, embedded unmodified (see `template/fonts/LICENSE.md`).
+const FONT_FILES: &[&[u8]] = &[
+    include_bytes!("../../../template/fonts/NewCM10-Regular.otf"),
+    include_bytes!("../../../template/fonts/NewCM10-Bold.otf"),
+    include_bytes!("../../../template/fonts/NewCM10-Italic.otf"),
+    include_bytes!("../../../template/fonts/NewCMMath-Book.otf"),
+];
+
+static FONTS: LazyLock<Fonts> = LazyLock::new(|| {
+    let fonts: Vec<Font> = FONT_FILES
+        .iter()
+        .flat_map(|data| Font::iter(Bytes::new(*data)))
+        .collect();
+    let book = LazyHash::new(FontBook::from_fonts(&fonts));
+    Fonts { fonts, book }
+});
+
 pub struct ResumeWorld {
     library: LazyHash<Library>,
-    book: LazyHash<FontBook>,
-    fonts: Vec<Font>,
     main: FileId,
     sources: Vec<Source>,
     data_id: FileId,
@@ -34,10 +59,8 @@ pub struct ResumeWorld {
 }
 
 impl ResumeWorld {
-    pub fn new(yaml: &str, inputs: Dict) -> Self {
-        let fonts: Vec<Font> = typst_assets::fonts()
-            .flat_map(|data| Font::iter(Bytes::new(data)))
-            .collect();
+    /// `json` is the validated resume data, served at [`DATA_PATH`].
+    pub fn new(json: &str, inputs: Dict) -> Self {
         let sources: Vec<Source> = TEMPLATE_FILES
             .iter()
             .map(|(path, text)| Source::new(file_id(path), (*text).to_string()))
@@ -45,12 +68,10 @@ impl ResumeWorld {
 
         Self {
             library: LazyHash::new(Library::builder().with_inputs(inputs).build()),
-            book: LazyHash::new(FontBook::from_fonts(&fonts)),
-            fonts,
             main: file_id("/template/main.typ"),
             sources,
             data_id: file_id(DATA_PATH),
-            data: Bytes::new(yaml.as_bytes().to_vec()),
+            data: Bytes::new(json.as_bytes().to_vec()),
         }
     }
 }
@@ -70,7 +91,7 @@ impl World for ResumeWorld {
     }
 
     fn book(&self) -> &LazyHash<FontBook> {
-        &self.book
+        &FONTS.book
     }
 
     fn main(&self) -> FileId {
@@ -94,7 +115,7 @@ impl World for ResumeWorld {
     }
 
     fn font(&self, index: usize) -> Option<Font> {
-        self.fonts.get(index).cloned()
+        FONTS.fonts.get(index).cloned()
     }
 
     fn today(&self, _offset: Option<Duration>) -> Option<Datetime> {
